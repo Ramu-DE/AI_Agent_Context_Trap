@@ -168,10 +168,10 @@ pip install -e .
 cp .env.example .env
 
 # Copy and configure credentials template
-cp .kiro/specs/ai-context-failure-simulator/credentials.yaml.template .kiro/specs/ai-context-failure-simulator/credentials.yaml
+cp config/credentials.yaml.template config/credentials.yaml
 
 # Edit credentials file with your API keys
-# Update: .kiro/specs/ai-context-failure-simulator/credentials.yaml
+# Update: config/credentials.yaml
 ```
 
 **Credentials Template:**

@@ -150,7 +150,6 @@ class CredentialsManager:
         # Search in standard locations
         search_paths = [
             Path("credentials.yaml"),
-            Path(".kiro/specs/ai-context-failure-simulator/credentials.yaml"),
             Path("config/credentials.yaml"),
             Path.home() / ".ai-context-simulator" / "credentials.yaml",
         ]

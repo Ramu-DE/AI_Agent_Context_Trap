@@ -139,14 +139,14 @@ cython_debug/
 
 # Credentials and secrets
 credentials.yaml
-.kiro/specs/*/credentials.yaml
+config/credentials.yaml
 .env
 *.key
 *.pem
 
 # Include credential templates but exclude actual credentials
 !credentials.yaml.template
-!.kiro/specs/*/credentials.yaml.template
+!config/credentials.yaml.template
 
 # MLflow
 mlruns/

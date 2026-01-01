@@ -29,7 +29,7 @@
 ## Configuration
 
 ### Credentials
-The system uses the existing `credentials.yaml` file at `.kiro/specs/ai-context-failure-simulator/credentials.yaml` which contains:
+The system uses the `credentials.yaml` file at `config/credentials.yaml` which contains:
 - Weaviate vector database configuration
 - Google AI API keys
 - MLflow tracking configuration
