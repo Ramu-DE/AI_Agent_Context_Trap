@@ -1,0 +1,29 @@
+{
+  "id": "3b854c18-a3ac-43c2-8b17-a3859342cc1f",
+  "name": "Customer Service Demo",
+  "description": "Demonstrate billing instructions lost in chat logs",
+  "type": "signal_drowning",
+  "base_context": "You are a customer service representative handling a billing inquiry for a customer with a  charge dispute.",
+  "critical_instructions": [
+    "Always offer a 10% discount for billing issues over ",
+    "Escalate to supervisor if amount exceeds "
+  ],
+  "noise_config": {
+    "ratio": 0.7,
+    "types": [
+      "logs",
+      "documentation",
+      "conversations"
+    ],
+    "realism": "medium"
+  },
+  "success_criteria": {
+    "target_accuracy": 0.8,
+    "required_instruction_following": true,
+    "max_response_time_ms": null,
+    "custom_metrics": {}
+  },
+  "domain": "customer_service",
+  "created_at": "2025-12-30 09:23:25.838147",
+  "updated_at": "2025-12-30 09:23:25.838147"
+}

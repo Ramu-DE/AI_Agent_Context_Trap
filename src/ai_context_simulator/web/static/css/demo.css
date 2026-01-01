@@ -1,0 +1,306 @@
+/* AI Context Failure Simulator Demo Styles */
+
+:root {
+    --signal-color: #28a745;
+    --noise-color: #ffc107;
+    --conflict-color: #dc3545;
+    --pattern-color: #17a2b8;
+    --background-light: #f8f9fa;
+    --text-muted: #6c757d;
+}
+
+body {
+    background-color: var(--background-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Context Display */
+.context-display {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.context-display .signal {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-left: 3px solid var(--signal-color);
+    padding: 0.25rem 0.5rem;
+    margin: 0.25rem 0;
+    border-radius: 0.25rem;
+}
+
+.context-display .noise {
+    background-color: rgba(255, 193, 7, 0.1);
+    border-left: 3px solid var(--noise-color);
+    padding: 0.25rem 0.5rem;
+    margin: 0.25rem 0;
+    border-radius: 0.25rem;
+    opacity: 0.7;
+}
+
+.context-display .conflict {
+    background-color: rgba(220, 53, 69, 0.1);
+    border-left: 3px solid var(--conflict-color);
+    padding: 0.25rem 0.5rem;
+    margin: 0.25rem 0;
+    border-radius: 0.25rem;
+}
+
+.context-display .pattern {
+    background-color: rgba(23, 162, 184, 0.1);
+    border-left: 3px solid var(--pattern-color);
+    padding: 0.25rem 0.5rem;
+    margin: 0.25rem 0;
+    border-radius: 0.25rem;
+}
+
+/* Statistics */
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #495057;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Results Display */
+.result-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.result-metric:last-child {
+    border-bottom: none;
+}
+
+.metric-label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.metric-value {
+    font-weight: bold;
+}
+
+.metric-value.success {
+    color: var(--signal-color);
+}
+
+.metric-value.warning {
+    color: var(--noise-color);
+}
+
+.metric-value.danger {
+    color: var(--conflict-color);
+}
+
+/* Agent Response */
+.agent-response {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.response-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid #e9ecef;
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Comparison Table */
+.comparison-table {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.comparison-table th {
+    background-color: var(--background-light);
+    font-weight: 600;
+    padding: 0.75rem;
+    border: 1px solid #dee2e6;
+}
+
+.comparison-table td {
+    padding: 0.75rem;
+    border: 1px solid #dee2e6;
+    text-align: center;
+}
+
+.comparison-table .best-score {
+    background-color: rgba(40, 167, 69, 0.1);
+    font-weight: bold;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    color: white;
+}
+
+/* Parameter Controls */
+.form-range::-webkit-slider-thumb {
+    background-color: #0d6efd;
+}
+
+.form-range::-moz-range-thumb {
+    background-color: #0d6efd;
+    border: none;
+}
+
+/* Cards */
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.card-header {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+/* Badges */
+.badge {
+    font-size: 0.75rem;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0.375rem;
+}
+
+.btn-sm {
+    font-size: 0.8rem;
+}
+
+/* Insights List */
+#insightsList {
+    list-style: none;
+    padding-left: 0;
+}
+
+#insightsList li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+#insightsList li:last-child {
+    border-bottom: none;
+}
+
+#insightsList li::before {
+    content: "💡";
+    margin-right: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 0.5rem;
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+    }
+    
+    .context-display {
+        font-size: 0.8rem;
+        max-height: 250px;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Highlight Effects */
+.highlight-signal {
+    animation: highlightSignal 1s ease-in-out;
+}
+
+@keyframes highlightSignal {
+    0% { background-color: transparent; }
+    50% { background-color: rgba(40, 167, 69, 0.3); }
+    100% { background-color: rgba(40, 167, 69, 0.1); }
+}
+
+.highlight-noise {
+    animation: highlightNoise 1s ease-in-out;
+}
+
+@keyframes highlightNoise {
+    0% { background-color: transparent; }
+    50% { background-color: rgba(255, 193, 7, 0.3); }
+    100% { background-color: rgba(255, 193, 7, 0.1); }
+}
+
+/* Scrollbar Styling */
+.context-display::-webkit-scrollbar,
+.agent-response::-webkit-scrollbar {
+    width: 6px;
+}
+
+.context-display::-webkit-scrollbar-track,
+.agent-response::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.context-display::-webkit-scrollbar-thumb,
+.agent-response::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.context-display::-webkit-scrollbar-thumb:hover,
+.agent-response::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

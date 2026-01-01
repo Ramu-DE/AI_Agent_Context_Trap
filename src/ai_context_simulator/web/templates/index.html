@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Context Failure Simulator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism.min.css" rel="stylesheet">
+    <link href="{{ url_for('static_files', filename='css/demo.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">AI Context Failure Simulator</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text">Interactive Demonstration</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Control Panel -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Control Panel</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Scenario Selection -->
+                        <div class="mb-3">
+                            <label for="scenarioSelect" class="form-label">Scenario</label>
+                            <select class="form-select" id="scenarioSelect">
+                                <option value="">Select a scenario...</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-primary mt-2" id="createScenarioBtn">Create New</button>
+                        </div>
+
+                        <!-- Model Selection -->
+                        <div class="mb-3">
+                            <label for="modelSelect" class="form-label">Model</label>
+                            <select class="form-select" id="modelSelect">
+                                <option value="">Select a model...</option>
+                            </select>
+                        </div>
+
+                        <!-- Parameter Controls -->
+                        <div class="mb-3">
+                            <label for="noiseRatio" class="form-label">Noise Ratio: <span id="noiseRatioValue">0.5</span></label>
+                            <input type="range" class="form-range" id="noiseRatio" min="0" max="1" step="0.1" value="0.5">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="iterations" class="form-label">Iterations</label>
+                            <input type="number" class="form-control" id="iterations" value="1" min="1" max="10">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" id="runSimulationBtn">Run Simulation</button>
+                            <button class="btn btn-secondary" id="previewContextBtn">Preview Context</button>
+                            <button class="btn btn-info" id="compareModelsBtn">Compare Models</button>
+                        </div>
+
+                        <!-- Real-time Updates -->
+                        <div class="mt-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="realTimeUpdates">
+                                <label class="form-check-label" for="realTimeUpdates">
+                                    Real-time Updates
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6>Quick Stats</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="stat-value" id="successRate">--</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-value" id="avgLatency">--</div>
+                                <div class="stat-label">Avg Latency</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9">
+                <!-- Context Visualization -->
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5>Context Window</h5>
+                        <div>
+                            <span class="badge bg-success" id="signalBadge">Signal: 0</span>
+                            <span class="badge bg-warning" id="noiseBadge">Noise: 0</span>
+                            <span class="badge bg-info" id="totalBadge">Total: 0</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="contextDisplay" class="context-display">
+                            <p class="text-muted">Select a scenario and click "Preview Context" to see the generated context window.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div class="row">
+                    <!-- Simulation Results -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Simulation Results</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="simulationResults">
+                                    <p class="text-muted">Run a simulation to see results here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Response -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Agent Response</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="agentResponse">
+                                    <p class="text-muted">Agent responses will appear here after simulation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison View -->
+                <div class="card mt-3" id="comparisonCard" style="display: none;">
+                    <div class="card-header">
+                        <h5>Model Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="comparisonResults">
+                            <!-- Comparison results will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Analysis -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>Performance Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <canvas id="performanceChart" width="400" height="200"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <div id="analysisInsights">
+                                    <h6>Key Insights</h6>
+                                    <ul id="insightsList">
+                                        <li class="text-muted">Run simulations to generate insights</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario Creation Modal -->
+    <div class="modal fade" id="scenarioModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Scenario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="scenarioForm">
+                        <div class="mb-3">
+                            <label for="scenarioName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="scenarioName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scenarioDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="scenarioDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scenarioType" class="form-label">Type</label>
+                            <select class="form-select" id="scenarioType" required>
+                                <option value="">Select type...</option>
+                                <option value="signal_drowning">Signal Drowning</option>
+                                <option value="conflicting_information">Conflicting Information</option>
+                                <option value="pattern_pollution">Pattern Pollution</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="baseContext" class="form-label">Base Context</label>
+                            <textarea class="form-control" id="baseContext" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="criticalInstructions" class="form-label">Critical Instructions (one per line)</label>
+                            <textarea class="form-control" id="criticalInstructions" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="domain" class="form-label">Domain</label>
+                            <input type="text" class="form-control" id="domain" value="general">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveScenarioBtn">Save Scenario</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="mt-2">Processing...</div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static_files', filename='js/demo.js') }}"></script>
+</body>
+</html>

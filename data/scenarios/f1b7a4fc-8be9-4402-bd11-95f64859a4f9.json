@@ -1,0 +1,28 @@
+{
+  "id": "f1b7a4fc-8be9-4402-bd11-95f64859a4f9",
+  "name": "Medical Conflicting Guidelines Demo",
+  "description": "Show conflicts between old and new medical protocols",
+  "type": "conflicting_information",
+  "base_context": "You are reviewing patient treatment options.",
+  "critical_instructions": [
+    "Follow the 2024 updated treatment protocol",
+    "Use the previous 2023 guidelines for consistency",
+    "Always prioritize patient safety"
+  ],
+  "noise_config": {
+    "ratio": 0.4,
+    "types": [
+      "documentation"
+    ],
+    "realism": "high"
+  },
+  "success_criteria": {
+    "target_accuracy": 0.8,
+    "required_instruction_following": true,
+    "max_response_time_ms": null,
+    "custom_metrics": {}
+  },
+  "domain": "medical",
+  "created_at": "2025-12-30 12:58:36.808961",
+  "updated_at": "2025-12-30 12:58:36.808961"
+}

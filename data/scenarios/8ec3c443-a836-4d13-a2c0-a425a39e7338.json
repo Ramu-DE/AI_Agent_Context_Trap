@@ -1,0 +1,29 @@
+{
+  "id": "8ec3c443-a836-4d13-a2c0-a425a39e7338",
+  "name": "Test Conflicting Instructions",
+  "description": "Test how AI handles conflicting instructions",
+  "type": "conflicting_information",
+  "base_context": "This is a conflicting_information scenario for testing AI context management.",
+  "critical_instructions": [
+    "Follow instruction A",
+    "Follow instruction B instead"
+  ],
+  "noise_config": {
+    "ratio": 0.3,
+    "types": [
+      "logs",
+      "documentation",
+      "conversations"
+    ],
+    "realism": "medium"
+  },
+  "success_criteria": {
+    "target_accuracy": 0.8,
+    "required_instruction_following": true,
+    "max_response_time_ms": null,
+    "custom_metrics": {}
+  },
+  "domain": "general",
+  "created_at": "2025-12-30 01:52:50.775373",
+  "updated_at": "2025-12-30 01:52:50.775373"
+}

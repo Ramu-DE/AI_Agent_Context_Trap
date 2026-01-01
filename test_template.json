@@ -1,0 +1,27 @@
+{
+  "description": "Batch experiment configuration template",
+  "experiments": [
+    {
+      "name": "Signal Drowning - GPT-3.5",
+      "scenario_id": "your-scenario-id-here",
+      "model": {
+        "provider": "openai",
+        "model_name": "gpt-3.5-turbo",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 3
+    },
+    {
+      "name": "Signal Drowning - GPT-4",
+      "scenario_id": "your-scenario-id-here",
+      "model": {
+        "provider": "openai",
+        "model_name": "gpt-4",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 3
+    }
+  ]
+}

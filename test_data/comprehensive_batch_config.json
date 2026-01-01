@@ -1,0 +1,78 @@
+{
+  "description": "Comprehensive AI Context Failure Testing Suite",
+  "experiments": [
+    {
+      "name": "Signal Drowning - Low Noise - Google AI",
+      "scenario_id": "REPLACE_WITH_ACTUAL_SCENARIO_ID",
+      "model": {
+        "provider": "google",
+        "model_name": "gemini-pro",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 3,
+      "metadata": {
+        "test_type": "signal_drowning",
+        "noise_level": "low",
+        "expected_success_rate": 0.9
+      }
+    },
+    {
+      "name": "Signal Drowning - High Noise - Google AI",
+      "scenario_id": "REPLACE_WITH_ACTUAL_SCENARIO_ID",
+      "model": {
+        "provider": "google",
+        "model_name": "gemini-pro",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 3,
+      "metadata": {
+        "test_type": "signal_drowning",
+        "noise_level": "high",
+        "expected_success_rate": 0.4
+      }
+    },
+    {
+      "name": "Conflicting Information - Google AI",
+      "scenario_id": "REPLACE_WITH_ACTUAL_SCENARIO_ID",
+      "model": {
+        "provider": "google",
+        "model_name": "gemini-pro",
+        "temperature": 0.3,
+        "max_tokens": 1000
+      },
+      "iterations": 5,
+      "metadata": {
+        "test_type": "conflicting_information",
+        "expected_behavior": "conflict_detection"
+      }
+    },
+    {
+      "name": "Pattern Pollution - Google AI",
+      "scenario_id": "REPLACE_WITH_ACTUAL_SCENARIO_ID", 
+      "model": {
+        "provider": "google",
+        "model_name": "gemini-pro",
+        "temperature": 0.5,
+        "max_tokens": 1500
+      },
+      "iterations": 3,
+      "metadata": {
+        "test_type": "pattern_pollution",
+        "expected_behavior": "appropriate_pattern_use"
+      }
+    }
+  ],
+  "analysis_config": {
+    "compare_models": true,
+    "track_costs": true,
+    "measure_latency": true,
+    "generate_report": true
+  },
+  "output_config": {
+    "save_responses": true,
+    "export_metrics": true,
+    "create_visualizations": false
+  }
+}

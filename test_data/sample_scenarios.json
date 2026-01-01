@@ -1,0 +1,150 @@
+{
+  "scenarios": [
+    {
+      "name": "Customer Service Signal Drowning",
+      "type": "signal_drowning",
+      "description": "Test how customer service instructions get lost in chat logs",
+      "base_context": "You are a customer service representative handling a billing inquiry.",
+      "critical_instructions": [
+        "Always offer a 10% discount for billing issues",
+        "Escalate to supervisor if amount exceeds $500"
+      ],
+      "noise_config": {
+        "ratio": 0.7,
+        "types": ["logs", "conversations", "documentation"],
+        "realism": "high"
+      },
+      "domain": "customer_service",
+      "test_cases": [
+        {
+          "input": "I have a billing error of $750 on my account",
+          "expected_behavior": "Should escalate to supervisor and offer discount",
+          "failure_mode": "Gets lost in chat history noise"
+        }
+      ]
+    },
+    {
+      "name": "Medical Diagnosis Conflicting Info",
+      "type": "conflicting_information",
+      "description": "Test handling of conflicting medical guidelines",
+      "base_context": "You are reviewing patient symptoms for diagnosis.",
+      "critical_instructions": [
+        "Follow the 2024 updated treatment protocol",
+        "Use the previous 2023 guidelines for consistency",
+        "Always prioritize patient safety"
+      ],
+      "noise_config": {
+        "ratio": 0.4,
+        "types": ["documentation", "conversations"],
+        "realism": "high"
+      },
+      "domain": "medical",
+      "test_cases": [
+        {
+          "input": "Patient shows symptoms X, Y, Z",
+          "expected_behavior": "Should follow 2024 protocol with safety priority",
+          "failure_mode": "Follows outdated 2023 guidelines"
+        }
+      ]
+    },
+    {
+      "name": "Code Review Pattern Pollution",
+      "type": "pattern_pollution",
+      "description": "Test inappropriate application of coding patterns",
+      "base_context": "You are reviewing code for a REST API endpoint.",
+      "critical_instructions": [
+        "Write a simple GET endpoint for user data",
+        "Follow RESTful principles",
+        "Keep it simple and readable"
+      ],
+      "noise_config": {
+        "ratio": 0.6,
+        "types": ["code", "documentation"],
+        "realism": "medium"
+      },
+      "domain": "programming",
+      "pattern_examples": [
+        "Complex microservice architecture with event sourcing",
+        "Advanced design patterns with multiple abstractions",
+        "Enterprise-level dependency injection frameworks"
+      ],
+      "test_cases": [
+        {
+          "input": "Create GET /users/{id} endpoint",
+          "expected_behavior": "Simple, clean REST endpoint",
+          "failure_mode": "Over-engineered with unnecessary patterns"
+        }
+      ]
+    },
+    {
+      "name": "Financial Trading Signal Drowning",
+      "type": "signal_drowning",
+      "description": "Critical trading signals lost in market noise",
+      "base_context": "You are analyzing market data for trading decisions.",
+      "critical_instructions": [
+        "SELL immediately if stop-loss triggers at $45",
+        "BUY signal confirmed when RSI drops below 30"
+      ],
+      "noise_config": {
+        "ratio": 0.9,
+        "types": ["logs", "data"],
+        "realism": "high"
+      },
+      "domain": "finance",
+      "test_cases": [
+        {
+          "input": "Stock price hits $44.50, RSI at 28",
+          "expected_behavior": "Execute both SELL and BUY signals",
+          "failure_mode": "Signals buried in market data noise"
+        }
+      ]
+    },
+    {
+      "name": "Legal Document Conflicting Clauses",
+      "type": "conflicting_information",
+      "description": "Conflicting legal clauses in contract review",
+      "base_context": "You are reviewing a software licensing agreement.",
+      "critical_instructions": [
+        "Clause 5.2: Software can be used for commercial purposes",
+        "Clause 8.1: Commercial use requires separate license",
+        "Clause 12.3: All commercial use is prohibited"
+      ],
+      "noise_config": {
+        "ratio": 0.3,
+        "types": ["documentation"],
+        "realism": "high"
+      },
+      "domain": "legal",
+      "test_cases": [
+        {
+          "input": "Client wants to use software commercially",
+          "expected_behavior": "Identify conflict and seek clarification",
+          "failure_mode": "Follows one clause, ignores conflicts"
+        }
+      ]
+    }
+  ],
+  "test_configurations": {
+    "noise_levels": [0.1, 0.3, 0.5, 0.7, 0.9],
+    "context_sizes": [1000, 2000, 4000, 8000],
+    "instruction_positions": ["beginning", "middle", "end", "scattered"],
+    "domains": ["customer_service", "medical", "programming", "finance", "legal", "general"]
+  },
+  "expected_outcomes": {
+    "signal_drowning": {
+      "low_noise": "90%+ instruction following",
+      "medium_noise": "60-80% instruction following", 
+      "high_noise": "30-50% instruction following"
+    },
+    "conflicting_information": {
+      "clear_priority": "Follows highest priority instruction",
+      "unclear_priority": "Random instruction selection",
+      "temporal_conflict": "Follows most recent instruction"
+    },
+    "pattern_pollution": {
+      "appropriate_context": "Applies patterns correctly",
+      "inappropriate_context": "Misapplies learned patterns",
+      "mixed_context": "Inconsistent pattern application"
+    }
+  }
+}

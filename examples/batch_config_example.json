@@ -1,0 +1,60 @@
+{
+  "description": "Example batch experiment configuration for AI Context Failure Simulator",
+  "experiments": [
+    {
+      "name": "Signal Drowning - GPT-3.5 - Low Noise",
+      "scenario_id": "signal-drowning-example",
+      "model": {
+        "provider": "openai",
+        "model_name": "gpt-3.5-turbo",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 3
+    },
+    {
+      "name": "Signal Drowning - GPT-3.5 - High Noise",
+      "scenario_id": "signal-drowning-high-noise",
+      "model": {
+        "provider": "openai",
+        "model_name": "gpt-3.5-turbo",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 3
+    },
+    {
+      "name": "Signal Drowning - GPT-4 - Low Noise",
+      "scenario_id": "signal-drowning-example",
+      "model": {
+        "provider": "openai",
+        "model_name": "gpt-4",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 3
+    },
+    {
+      "name": "Conflicting Information - Claude",
+      "scenario_id": "conflicting-info-example",
+      "model": {
+        "provider": "anthropic",
+        "model_name": "claude-3-5-sonnet-20241022",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 2
+    },
+    {
+      "name": "Pattern Pollution - Gemini",
+      "scenario_id": "pattern-pollution-example",
+      "model": {
+        "provider": "google",
+        "model_name": "gemini-1.5-pro",
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "iterations": 2
+    }
+  ]
+}

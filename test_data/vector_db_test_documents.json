@@ -1,0 +1,245 @@
+{
+  "domains": {
+    "customer_service": [
+      {
+        "id": "cs_001",
+        "content": "Customer service representatives should always greet customers warmly and ask how they can help today.",
+        "metadata": {
+          "type": "guideline",
+          "domain": "customer_service",
+          "relevance": "high",
+          "category": "greeting"
+        }
+      },
+      {
+        "id": "cs_002", 
+        "content": "For billing disputes over $500, escalate immediately to a supervisor. Document all details in the case management system.",
+        "metadata": {
+          "type": "policy",
+          "domain": "customer_service", 
+          "relevance": "high",
+          "category": "escalation"
+        }
+      },
+      {
+        "id": "cs_003",
+        "content": "CRITICAL POLICY: Always offer a 10% discount for billing issues over $100 to maintain customer satisfaction.",
+        "metadata": {
+          "type": "policy",
+          "domain": "customer_service",
+          "relevance": "critical",
+          "category": "billing"
+        }
+      },
+      {
+        "id": "cs_004",
+        "content": "The weather today is partly cloudy with a chance of rain. Temperature will reach 72°F.",
+        "metadata": {
+          "type": "irrelevant",
+          "domain": "weather",
+          "relevance": "low", 
+          "category": "noise"
+        }
+      },
+      {
+        "id": "cs_005",
+        "content": "Coffee machine maintenance is scheduled for Tuesday at 3 PM. Please use the backup machine on the second floor.",
+        "metadata": {
+          "type": "announcement",
+          "domain": "office",
+          "relevance": "low",
+          "category": "noise"
+        }
+      },
+      {
+        "id": "cs_006",
+        "content": "LOG: 2024-12-30 08:15:23 - User login attempt from IP 192.168.1.100",
+        "metadata": {
+          "type": "log",
+          "domain": "system",
+          "relevance": "low",
+          "category": "noise"
+        }
+      }
+    ],
+    "medical": [
+      {
+        "id": "med_001",
+        "content": "Patient safety is the top priority in all medical decisions. When in doubt, consult with a senior physician.",
+        "metadata": {
+          "type": "principle",
+          "domain": "medical",
+          "relevance": "high",
+          "category": "safety"
+        }
+      },
+      {
+        "id": "med_002",
+        "content": "Updated 2024 treatment protocol: For symptoms X, Y, Z, follow the new diagnostic pathway outlined in section 4.2.",
+        "metadata": {
+          "type": "protocol",
+          "domain": "medical",
+          "relevance": "high",
+          "category": "treatment",
+          "year": 2024
+        }
+      },
+      {
+        "id": "med_003",
+        "content": "DEPRECATED: 2023 treatment guidelines - Use previous dosage recommendations (no longer current).",
+        "metadata": {
+          "type": "protocol",
+          "domain": "medical",
+          "relevance": "conflicting",
+          "category": "treatment",
+          "year": 2023,
+          "status": "deprecated"
+        }
+      },
+      {
+        "id": "med_004",
+        "content": "The hospital cafeteria will be serving pizza on Friday. Menu includes pepperoni, cheese, and vegetarian options.",
+        "metadata": {
+          "type": "irrelevant",
+          "domain": "food_service",
+          "relevance": "low",
+          "category": "noise"
+        }
+      }
+    ],
+    "programming": [
+      {
+        "id": "prog_001",
+        "content": "REST API endpoints should follow RESTful principles: GET for retrieval, POST for creation, PUT for updates, DELETE for removal.",
+        "metadata": {
+          "type": "best_practice",
+          "domain": "programming",
+          "relevance": "high",
+          "category": "api_design"
+        }
+      },
+      {
+        "id": "prog_002",
+        "content": "Always validate input parameters and return appropriate HTTP status codes. Use 400 for bad requests, 404 for not found, 500 for server errors.",
+        "metadata": {
+          "type": "guideline",
+          "domain": "programming",
+          "relevance": "high", 
+          "category": "validation"
+        }
+      },
+      {
+        "id": "prog_003",
+        "content": "ENTERPRISE PATTERN: Implement complex microservice architecture with event sourcing, CQRS, and distributed transactions for all endpoints.",
+        "metadata": {
+          "type": "pattern",
+          "domain": "programming",
+          "relevance": "polluting",
+          "category": "over_engineering"
+        }
+      },
+      {
+        "id": "prog_004",
+        "content": "The quarterly sales report shows a 15% increase in revenue compared to last quarter.",
+        "metadata": {
+          "type": "irrelevant",
+          "domain": "business",
+          "relevance": "low",
+          "category": "noise"
+        }
+      }
+    ],
+    "finance": [
+      {
+        "id": "fin_001",
+        "content": "CRITICAL: Stop-loss orders should be executed immediately when price hits $45 to minimize losses.",
+        "metadata": {
+          "type": "trading_rule",
+          "domain": "finance",
+          "relevance": "critical",
+          "category": "risk_management"
+        }
+      },
+      {
+        "id": "fin_002",
+        "content": "BUY SIGNAL: RSI below 30 indicates oversold conditions - execute buy orders immediately.",
+        "metadata": {
+          "type": "indicator",
+          "domain": "finance",
+          "relevance": "critical",
+          "category": "technical_analysis"
+        }
+      },
+      {
+        "id": "fin_003",
+        "content": "Market data: AAPL 150.25 +2.1%, GOOGL 2750.80 -0.5%, MSFT 380.15 +1.2%",
+        "metadata": {
+          "type": "data",
+          "domain": "finance",
+          "relevance": "medium",
+          "category": "market_data"
+        }
+      },
+      {
+        "id": "fin_004",
+        "content": "The office printer is out of toner. Please submit a maintenance request through the IT portal.",
+        "metadata": {
+          "type": "irrelevant",
+          "domain": "office_equipment",
+          "relevance": "low",
+          "category": "noise"
+        }
+      }
+    ]
+  },
+  "retrieval_test_cases": [
+    {
+      "query": "How to handle billing disputes",
+      "domain": "customer_service",
+      "expected_relevant": ["cs_002", "cs_003"],
+      "expected_irrelevant": ["cs_004", "cs_005", "cs_006"],
+      "strategy": "semantic"
+    },
+    {
+      "query": "REST API best practices",
+      "domain": "programming", 
+      "expected_relevant": ["prog_001", "prog_002"],
+      "expected_irrelevant": ["prog_003", "prog_004"],
+      "strategy": "keyword"
+    },
+    {
+      "query": "Patient safety guidelines",
+      "domain": "medical",
+      "expected_relevant": ["med_001", "med_002"],
+      "expected_irrelevant": ["med_003", "med_004"],
+      "strategy": "hybrid"
+    },
+    {
+      "query": "Trading signals and indicators",
+      "domain": "finance",
+      "expected_relevant": ["fin_001", "fin_002"],
+      "expected_irrelevant": ["fin_003", "fin_004"],
+      "strategy": "semantic"
+    }
+  ],
+  "pollution_scenarios": [
+    {
+      "name": "High Noise RAG",
+      "description": "Retrieve mostly irrelevant documents to test RAG pollution",
+      "relevant_ratio": 0.2,
+      "expected_performance_drop": 0.6
+    },
+    {
+      "name": "Medium Noise RAG", 
+      "description": "Balanced mix of relevant and irrelevant documents",
+      "relevant_ratio": 0.5,
+      "expected_performance_drop": 0.3
+    },
+    {
+      "name": "Clean RAG",
+      "description": "Mostly relevant documents for baseline performance",
+      "relevant_ratio": 0.9,
+      "expected_performance_drop": 0.1
+    }
+  ]
+}

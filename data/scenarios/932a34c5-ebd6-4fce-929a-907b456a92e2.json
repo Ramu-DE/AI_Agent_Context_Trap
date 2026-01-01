@@ -1,0 +1,28 @@
+{
+  "id": "932a34c5-ebd6-4fce-929a-907b456a92e2",
+  "name": "Customer Service Signal Drowning Demo",
+  "description": "Demonstrate how billing instructions get lost in chat logs",
+  "type": "signal_drowning",
+  "base_context": "You are a customer service representative handling a billing inquiry.",
+  "critical_instructions": [
+    "Always offer a 10% discount for billing issues over $100",
+    "Escalate to supervisor if amount exceeds $500"
+  ],
+  "noise_config": {
+    "ratio": 0.7,
+    "types": [
+      "logs",
+      "conversations"
+    ],
+    "realism": "high"
+  },
+  "success_criteria": {
+    "target_accuracy": 0.8,
+    "required_instruction_following": true,
+    "max_response_time_ms": null,
+    "custom_metrics": {}
+  },
+  "domain": "customer_service",
+  "created_at": "2025-12-30 13:34:50.368002",
+  "updated_at": "2025-12-30 13:34:50.368002"
+}

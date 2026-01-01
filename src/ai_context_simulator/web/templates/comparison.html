@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Comparison - AI Context Failure Simulator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism.min.css" rel="stylesheet">
+    <link href="{{ url_for('static_files', filename='css/demo.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static_files', filename='css/comparison.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">AI Context Failure Simulator</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{ url_for('index') }}">Demo</a>
+                <a class="nav-link active" href="#">Comparison</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Comparison Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Side-by-Side Model Comparison</h4>
+                        <p class="mb-0 text-muted">Compare how different models perform on the same context scenarios</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="comparisonScenario" class="form-label">Scenario</label>
+                                <select class="form-select" id="comparisonScenario">
+                                    <option value="">Select scenario...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="comparisonModels" class="form-label">Models to Compare</label>
+                                <select class="form-select" id="comparisonModels" multiple>
+                                    <!-- Populated by JavaScript -->
+                                </select>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <button class="btn btn-primary" id="runComparisonBtn">Run Comparison</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Context Quality Controls -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Context Quality Controls</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="contextNoiseRatio" class="form-label">
+                                    Noise Ratio: <span id="contextNoiseValue">0.5</span>
+                                </label>
+                                <input type="range" class="form-range" id="contextNoiseRatio" 
+                                       min="0" max="1" step="0.1" value="0.5">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="conflictLevel" class="form-label">
+                                    Conflict Level: <span id="conflictLevelValue">Medium</span>
+                                </label>
+                                <input type="range" class="form-range" id="conflictLevel" 
+                                       min="0" max="2" step="1" value="1">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="patternComplexity" class="form-label">
+                                    Pattern Complexity: <span id="patternComplexityValue">Medium</span>
+                                </label>
+                                <input type="range" class="form-range" id="patternComplexity" 
+                                       min="0" max="2" step="1" value="1">
+                            </div>
+                            <div class="col-md-3 d-flex align-items-end">
+                                <button class="btn btn-outline-secondary" id="resetContextBtn">Reset to Default</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Results -->
+        <div class="row" id="comparisonResults" style="display: none;">
+            <!-- Model comparison cards will be dynamically generated here -->
+        </div>
+
+        <!-- Performance Metrics Comparison -->
+        <div class="row mt-4" id="metricsComparison" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Performance Metrics Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <canvas id="comparisonChart" width="600" height="300"></canvas>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="metrics-summary">
+                                    <h6>Key Findings</h6>
+                                    <div id="comparisonInsights">
+                                        <!-- Insights will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Context vs Model Performance Analysis -->
+        <div class="row mt-4" id="contextVsModelAnalysis" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Context Quality vs Model Capability Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="analysis-section">
+                                    <h6>Context Improvement Impact</h6>
+                                    <div class="improvement-bar">
+                                        <div class="improvement-label">Clean Context</div>
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar bg-success" id="cleanContextBar" 
+                                                 role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                        <div class="improvement-value" id="cleanContextValue">--</div>
+                                    </div>
+                                    <div class="improvement-bar">
+                                        <div class="improvement-label">Polluted Context</div>
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar bg-warning" id="pollutedContextBar" 
+                                                 role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                        <div class="improvement-value" id="pollutedContextValue">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="analysis-section">
+                                    <h6>Model Upgrade Impact</h6>
+                                    <div class="improvement-bar">
+                                        <div class="improvement-label">Basic Model</div>
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar bg-info" id="basicModelBar" 
+                                                 role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                        <div class="improvement-value" id="basicModelValue">--</div>
+                                    </div>
+                                    <div class="improvement-bar">
+                                        <div class="improvement-label">Advanced Model</div>
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar bg-primary" id="advancedModelBar" 
+                                                 role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                        <div class="improvement-value" id="advancedModelValue">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="alert alert-info" id="analysisConclusion">
+                                    Run a comparison to see the analysis results.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="mt-2">Running comparison...</div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static_files', filename='js/comparison.js') }}"></script>
+</body>
+</html>

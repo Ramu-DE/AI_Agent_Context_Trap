@@ -1,0 +1,325 @@
+/* Comparison View Specific Styles */
+
+.comparison-card {
+    border: 2px solid #dee2e6;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.comparison-card.winner {
+    border-color: #28a745;
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.3);
+}
+
+.comparison-card.runner-up {
+    border-color: #ffc107;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.2);
+}
+
+.model-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem;
+    position: relative;
+}
+
+.model-header.winner {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+}
+
+.model-header.runner-up {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+}
+
+.model-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+    color: #495057;
+}
+
+.model-subtitle {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin: 0;
+}
+
+.performance-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.context-display-comparison {
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+}
+
+.response-display {
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.metric-item {
+    text-align: center;
+    padding: 0.75rem;
+    background-color: #f8f9fa;
+    border-radius: 0.375rem;
+    border: 1px solid #e9ecef;
+}
+
+.metric-value-large {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #495057;
+    display: block;
+}
+
+.metric-label-small {
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+}
+
+.metric-item.best {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.metric-item.worst {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+/* Analysis Section */
+.analysis-section {
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 0.375rem;
+    margin-bottom: 1rem;
+}
+
+.improvement-bar {
+    margin-bottom: 1rem;
+}
+
+.improvement-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: #495057;
+}
+
+.improvement-value {
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-align: right;
+    margin-top: -1.5rem;
+    position: relative;
+    z-index: 10;
+    padding-right: 0.5rem;
+}
+
+.progress {
+    height: 1.5rem;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Comparison Chart Styles */
+.metrics-summary {
+    background-color: #f8f9fa;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    height: 100%;
+}
+
+.insight-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 0.9rem;
+}
+
+.insight-item:last-child {
+    border-bottom: none;
+}
+
+.insight-item .insight-icon {
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.insight-positive {
+    color: #28a745;
+}
+
+.insight-negative {
+    color: #dc3545;
+}
+
+.insight-neutral {
+    color: #6c757d;
+}
+
+/* Context Quality Controls */
+.form-range {
+    margin-bottom: 0.5rem;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: -0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .model-header {
+        padding: 0.75rem;
+    }
+    
+    .model-title {
+        font-size: 1rem;
+    }
+    
+    .performance-badge {
+        position: static;
+        margin-top: 0.5rem;
+        display: inline-block;
+    }
+    
+    .context-display-comparison,
+    .response-display {
+        font-size: 0.8rem;
+        max-height: 200px;
+    }
+}
+
+/* Animation Effects */
+.comparison-card {
+    animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.metric-item {
+    transition: all 0.3s ease;
+}
+
+.metric-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Winner Effects */
+.winner-glow {
+    animation: winnerGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes winnerGlow {
+    from {
+        box-shadow: 0 0 15px rgba(40, 167, 69, 0.3);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(40, 167, 69, 0.5);
+    }
+}
+
+/* Context Highlighting in Comparison */
+.context-display-comparison .signal {
+    background-color: rgba(40, 167, 69, 0.15);
+    border-left: 3px solid #28a745;
+    padding: 0.2rem 0.4rem;
+    margin: 0.2rem 0;
+    border-radius: 0.25rem;
+}
+
+.context-display-comparison .noise {
+    background-color: rgba(255, 193, 7, 0.15);
+    border-left: 3px solid #ffc107;
+    padding: 0.2rem 0.4rem;
+    margin: 0.2rem 0;
+    border-radius: 0.25rem;
+    opacity: 0.8;
+}
+
+.context-display-comparison .conflict {
+    background-color: rgba(220, 53, 69, 0.15);
+    border-left: 3px solid #dc3545;
+    padding: 0.2rem 0.4rem;
+    margin: 0.2rem 0;
+    border-radius: 0.25rem;
+}
+
+/* Scrollbar Styling for Comparison Views */
+.context-display-comparison::-webkit-scrollbar,
+.response-display::-webkit-scrollbar {
+    width: 4px;
+}
+
+.context-display-comparison::-webkit-scrollbar-track,
+.response-display::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.context-display-comparison::-webkit-scrollbar-thumb,
+.response-display::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.context-display-comparison::-webkit-scrollbar-thumb:hover,
+.response-display::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
